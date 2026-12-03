@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>키보드 자동차 | 정유정</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{margin:0;border:5px solid red;height:100vh;overflow:hidden}
+#car{position:absolute;left:100px;top:100px;width:80px;height:40px;border-radius:8px;background:violet}
+.car-info{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:90%}
+.car-info h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.4rem);font-weight:400;letter-spacing:-.06em;margin:0 0 12px}
+.car-info p{margin:4px 0;color:var(--muted);font-size:.92rem}
+.car-back{position:fixed;left:20px;bottom:20px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="car-info">
+<p class="eyebrow">인터넷활용 · 15주차 실습</p>
+<h1>키보드 자동차</h1>
+<p>방향키 ← ↑ → ↓ 로 자동차를 움직여 보세요.</p>
+<p>빨간 벽 밖으로는 나갈 수 없습니다.</p>
+</div>
+<div id="car"></div>
+<a class="car-back" href="index.html#projects">← 포트폴리오</a>
+<script>
+// 1. 초기 좌표 / 이동 거리 / 벽 두께
+var x = 100, y = 100;
+var step = 10;
+var borderWidth = 5;
+
+// 2. 페이지 로딩이 끝나면(onload) 실행
+window.onload = function () {
+    var car = document.getElementById("car");
+
+    // 3. 키보드를 누를 때마다(onkeydown) 실행 - window 전체에서 감지
+    window.onkeydown = function (e) {
+        // 37:Left, 38:Up, 39:Right, 40:Down
+        switch (e.keyCode) {
+            case 37: x -= step; break;
+            case 38: y -= step; break;
+            case 39: x += step; break;
+            case 40: y += step; break;
+            default: return;
+        }
+        e.preventDefault();   // 방향키로 화면이 스크롤되는 기본 동작 취소
+
+        // 화면 이탈 방지: 벽 안쪽 범위로 제한
+        var maxX = document.documentElement.clientWidth - car.offsetWidth - borderWidth;
+        var maxY = document.documentElement.clientHeight - car.offsetHeight - borderWidth;
+        if (x < borderWidth) x = borderWidth;
+        if (y < borderWidth) y = borderWidth;
+        if (x > maxX) x = maxX;
+        if (y > maxY) y = maxY;
+
+        // 4. 변경된 좌표를 자동차(DOM)에 반영 (단위 px 필수)
+        car.style.left = x + "px";
+        car.style.top = y + "px";
+    };
+};
+</script>
+</body>
+</html>

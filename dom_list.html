@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>댓글 추가/삭제 프로그램 | 정유정</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.dom-lab{max-width:900px;margin:70px auto 110px;padding:0 24px}
+.lab-heading{margin-bottom:35px}.lab-heading h1{font-family:var(--serif);font-size:clamp(2.3rem,5vw,4rem);font-weight:400;letter-spacing:-.06em;margin:0 0 15px}
+.lab-heading p{color:var(--muted)}
+.lab-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,40px)}
+.comment-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.comment-tools button{padding:10px 16px;border:1px solid #89927f;border-radius:999px;background:#eae8dc;color:var(--ink);cursor:pointer}
+#commentList{padding-left:24px;margin:0}
+#commentList li{padding:13px 14px;margin:9px 0;background:#eeece2;border-radius:10px;cursor:pointer;transition:.2s}
+#commentList li:hover{background:#dfe5d6;transform:translateX(3px)}
+.lab-note{font-size:.85rem;color:var(--muted);margin-top:20px}
+</style>
+</head>
+<body>
+<div class="cursor-glow" aria-hidden="true"></div>
+<header class="site-header"><a class="brand" href="index.html">유정<span>.</span></a><a class="back-link" href="index.html#projects">← 포트폴리오</a></header>
+<main class="dom-lab">
+<div class="lab-heading"><p class="eyebrow">인터넷활용 · 13주차 실습</p><h1>댓글 추가 / 삭제</h1><p>댓글을 입력해 목록에 추가하고, 삭제할 댓글을 클릭해 보세요.</p></div>
+<div class="lab-card">
+<h2 style="font-family:var(--serif);font-weight:400;margin-top:0">댓글 목록</h2>
+<div class="comment-tools"><button onclick="addComment()">댓글 추가</button></div>
+<ul id="commentList"></ul>
+<p class="lab-note">댓글을 클릭하면 해당 항목이 삭제됩니다. createElement(), appendChild(), removeChild()를 사용합니다.</p>
+</div>
+</main>
+<script>
+function addComment() {
+    var inputStr = prompt("댓글 내용을 입력하세요.");
+    if (inputStr != null && inputStr.trim() != "") {
+        var parent = document.getElementById("commentList");
+        var newLi = document.createElement("li");
+        newLi.textContent = inputStr;
+        newLi.onclick = function() {
+            var p = this.parentElement;
+            p.removeChild(this);
+        };
+        parent.appendChild(newLi);
+    }
+}
+// 페이지가 열리면 처음 댓글 입력창을 띄웁니다.
+addComment();
+</script>
+<script src="main.js" defer></script>
+</body>
+</html>

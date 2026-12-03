@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>D-Day 계산기 | 정유정</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <header class="site-header">
+        <a class="brand" href="index.html">유정<span>.</span></a>
+        <a class="back-link" href="index.html#projects">← 포트폴리오로 돌아가기</a>
+    </header>
+    <main class="detail-page section-shell">
+        <div class="section-heading">
+            <p class="eyebrow">실습 1 / Date 객체</p>
+            <span> D-DAY CALCULATOR </span>
+        </div>
+        <p class="eyebrow detail-category">날짜 계산 기능</p>
+        <h1>D-Day 계산기</h1>
+        <p class="detail-lead">기억하고 싶은 날짜를 입력하면 오늘을 기준으로 며칠 남았는지 또는 며칠 지났는지 계산합니다.</p>
+        <section class="detail-block">
+            <span class="detail-number">01</span>
+            <div>
+                <h2>목표 날짜를 입력해 주세요.</h2>
+                <p>화면에 나타나는 입력창에 연도, 월, 일을 차례대로 입력하면 결과를 확인할 수 있습니다.</p>
+                <p class="small-note">예: 2026년 12월 25일</p>
+            </div>
+        </section>
+        <section class="detail-block">
+            <span class="detail-number">02</span>
+            <div id="dday-result" aria-live="polite">
+                <h2>계산 결과</h2>
+                <p>날짜 입력을 완료하면 결과가 여기에 표시됩니다.</p>
+            </div>
+        </section>
+        <a class="text-link detail-back" href="index.html#projects">포트폴리오로 돌아가기 <span>↗</span></a>
+    </main>
+    <footer class="detail-footer section-shell"><a class="brand" href="index.html">유정<span>.</span></a><span>배우고, 시도하고, 기록하기.</span></footer>
+
+    <script>
+        let now = new Date();
+        let yearStr = prompt("목표 연도를 입력하세요.", now.getFullYear());
+        let monthStr = prompt("목표 월을 입력하세요.", now.getMonth() + 1);
+        let dayStr = prompt("목표 일을 입력하세요.", now.getDate());
+
+        const result = document.querySelector("#dday-result");
+
+        if (!yearStr || !monthStr || !dayStr) {
+            result.innerHTML = "<h2>계산 취소</h2><p>날짜 입력을 취소했습니다.</p>";
+        } else {
+            let year = parseInt(yearStr);
+            let month = parseInt(monthStr);
+            let day = parseInt(dayStr);
+            let targetDate = new Date(year, month - 1, day);
+
+            if (isNaN(year) || isNaN(month) || isNaN(day) || month < 1 || month > 12 || day < 1 || day > 31 || targetDate.getFullYear() !== year || targetDate.getMonth() !== month - 1 || targetDate.getDate() !== day) {
+                result.innerHTML = "<h2>날짜를 확인해 주세요.</h2><p>올바른 연도, 월, 일을 입력해야 합니다.</p>";
+            } else {
+                let diffMs = targetDate.getTime() - now.getTime();
+                let diffDay = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+                if (diffDay > 0) {
+                    result.innerHTML = `<h2>D-${diffDay}</h2><p>목표 날짜까지 <strong>${diffDay}일</strong> 남았습니다.</p>`;
+                } else if (diffDay === 0) {
+                    result.innerHTML = "<h2>D-Day 입니다!</h2><p>오늘이 바로 목표 날짜입니다.</p>";
+                } else {
+                    result.innerHTML = `<h2>D+${Math.abs(diffDay)}</h2><p>목표 날짜로부터 <strong>${Math.abs(diffDay)}일</strong> 지났습니다.</p>`;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

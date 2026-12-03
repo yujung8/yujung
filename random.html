@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>랜덤 뽑기 | 정유정</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <header class="site-header">
+        <a class="brand" href="index.html">유정<span>.</span></a>
+        <a class="back-link" href="index.html#projects">← 포트폴리오로 돌아가기</a>
+    </header>
+    <main class="detail-page section-shell">
+        <div class="section-heading">
+            <p class="eyebrow">실습 2 / String · Array · Math 객체</p>
+            <span> RANDOM PICKER </span>
+        </div>
+        <p class="eyebrow detail-category">무작위 선택 기능</p>
+        <h1>오늘의 메뉴 랜덤 뽑기</h1>
+        <p class="detail-lead">무엇을 먹을지 고민될 때 메뉴를 입력해 보세요. 입력한 항목 중 하나를 무작위로 골라 줍니다.</p>
+        <section class="detail-block">
+            <span class="detail-number">01</span>
+            <div>
+                <h2>메뉴를 입력해 주세요.</h2>
+                <p>메뉴를 쉼표(,)로 구분해서 입력하면 됩니다.</p>
+                <p class="small-note">예: 짜장면, 짬뽕, 제육볶음</p>
+            </div>
+        </section>
+        <section class="detail-block">
+            <span class="detail-number">02</span>
+            <div id="random-result" aria-live="polite">
+                <h2>오늘의 선택</h2>
+                <p>입력창에 메뉴를 입력하면 랜덤으로 하나를 골라 줍니다.</p>
+            </div>
+        </section>
+        <a class="text-link detail-back" href="index.html#projects">포트폴리오로 돌아가기 <span>↗</span></a>
+    </main>
+    <footer class="detail-footer section-shell"><a class="brand" href="index.html">유정<span>.</span></a><span>배우고, 시도하고, 기록하기.</span></footer>
+
+    <script>
+        let inputString = prompt("콤마(,)로 구분된 메뉴를 입력하세요.", "짜장면,짬뽕,제육볶음");
+        const result = document.querySelector("#random-result");
+
+        if (!inputString) {
+            result.innerHTML = "<h2>뽑기를 취소했습니다.</h2><p>다음에 다시 메뉴를 골라 보세요.</p>";
+        } else {
+            let items = inputString.split(",");
+            let index = Math.floor(Math.random() * items.length);
+            let choice = items[index];
+            choice = choice.trim();
+
+            if (choice.length === 0) {
+                result.innerHTML = "<h2>메뉴를 확인해 주세요.</h2><p>쉼표 사이에 메뉴를 입력해 주세요.</p>";
+            } else {
+                result.innerHTML = `<h2>오늘의 메뉴는</h2><p style="font-size:1.5rem; color:var(--sage-dark);"><strong>${choice}</strong></p><p>맛있게 드세요!</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
