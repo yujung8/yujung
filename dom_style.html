@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DOM 스타일 변환기 | 정유정</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pretendard:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <!-- #target 및 button 초기 스타일은 style.css 의 "실습 페이지" 영역에 있습니다. -->
+</head>
+
+<body>
+    <header class="site-header"><a class="brand" href="index.html">유정<span>.</span></a><a class="back-link"
+            href="index.html#labs">← 포트폴리오로</a></header>
+    <main class="lab-page section-shell">
+        <div class="section-heading">
+            <p class="eyebrow">실습 3 / 13주차</p><span>DOM STYLE</span>
+        </div>
+        <h1>DOM 스타일 변환기</h1>
+        <p class="lab-lead">버튼을 클릭하면 타깃 문장의 스타일이 <code>style</code> 프로퍼티로 즉시 변경됩니다.</p>
+        <ul class="lab-reqs">
+            <li><strong>글자색 변경</strong> : 글자색을 빨강(red)으로</li>
+            <li><strong>크게 보기</strong> : 글자 크기를 32px로</li>
+            <li><strong>배경 강조</strong> : 배경색을 노랑(yellow)으로</li>
+            <li><strong>숨기기/보이기</strong> : 문장을 숨기거나 다시 보이게 (토글)</li>
+        </ul>
+
+        <section class="lab-card">
+            <p id="target">이 문장의 스타일을 바꿔보세요!</p>
+
+            <button class="lab-btn" onclick="changeColor()">글자색 변경</button>
+            <button class="lab-btn" onclick="changeSize()">크게 보기</button>
+            <button class="lab-btn" onclick="changeBg()">배경 강조</button>
+            <button class="lab-btn" onclick="toggleVisibility()">숨기기/보이기</button>
+        </section>
+    </main>
+
+    <script>
+        // 글자색 -> 빨강
+        function changeColor() {
+            var obj = document.getElementById("target");
+            obj.style.color = "red";
+        }
+
+        // 글자 크기 -> 32px
+        function changeSize() {
+            var obj = document.getElementById("target");
+            obj.style.fontSize = "32px";
+        }
+
+        // 배경색 -> 노랑
+        function changeBg() {
+            var obj = document.getElementById("target");
+            obj.style.backgroundColor = "yellow";
+        }
+
+        // 숨기기 / 보이기 토글
+        function toggleVisibility() {
+            var obj = document.getElementById("target");
+            // 현재 display 가 none 이면 block, 아니면 none
+            if (obj.style.display == "none") {
+                obj.style.display = "block";
+            } else {
+                obj.style.display = "none";
+            }
+        }
+    </script>
+</body>
+
+</html>

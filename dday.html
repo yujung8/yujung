@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>D-Day 계산기 | 정유정</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pretendard:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header"><a class="brand" href="index.html">유정<span>.</span></a><a class="back-link"
+            href="index.html#labs">← 포트폴리오로</a></header>
+    <main class="lab-page section-shell">
+        <div class="section-heading">
+            <p class="eyebrow">실습 1 / 11주차</p><span>JS CORE OBJECT</span>
+        </div>
+        <h1>D-Day 계산기</h1>
+        <p class="lab-lead">페이지가 열리면 <code>prompt()</code> 창이 3번 뜹니다. 연·월·일을 입력하면 오늘을 기준으로 남은 날짜를 계산합니다.</p>
+        <ul class="lab-reqs">
+            <li><code>new Date()</code> 로 오늘 / 목표 날짜 객체 생성</li>
+            <li><code>parseInt()</code> 로 문자열을 숫자로 변환 (month는 1을 빼서 사용)</li>
+            <li><code>getTime()</code> 차이 → <code>Math.ceil()</code> 로 일(day) 단위 변환</li>
+            <li><code>Math.abs()</code> 로 D-n / D-Day / D+n 출력</li>
+        </ul>
+
+        <section class="lab-card">
+            <h3>계산 결과</h3>
+            <script>
+                // 1. 오늘 날짜 객체
+                let now = new Date();
+
+                // 2. 연 / 월 / 일을 prompt 3번으로 입력받기
+                let yearStr = prompt("목표 날짜의 '연도'를 입력하세요 (예: 2026)", now.getFullYear());
+                let monthStr = prompt("목표 날짜의 '월'을 입력하세요 (1~12)", "12");
+                let dayStr = prompt("목표 날짜의 '일'을 입력하세요 (1~31)", "25");
+
+                // 3. 취소 / 빈 값 처리
+                if (!yearStr || !monthStr || !dayStr) {
+                    document.write("<p class='lab-result-label'>계산을 취소했습니다.</p>");
+                } else {
+                    // 4. 문자열 → 숫자
+                    let year = parseInt(yearStr);
+                    let month = parseInt(monthStr);
+                    let day = parseInt(dayStr);
+
+                    // 5. 목표 날짜 객체 (month는 0~11이므로 -1)
+                    let targetDate = new Date(year, month - 1, day);
+
+                    // 존재하지 않는 날짜(숫자가 아님, 2월 30일 등) 방어
+                    if (isNaN(targetDate.getTime()) || targetDate.getMonth() !== month - 1) {
+                        document.write("<p class='lab-result-label'>올바른 날짜가 아닙니다. 다시 시도해 주세요.</p>");
+                    } else {
+                        // 6. 밀리초 차이
+                        let diffMs = targetDate.getTime() - now.getTime();
+
+                        // 7. 밀리초 → 일(day), 올림
+                        let diffDay = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+                        // 8. 결과 문자열 결정
+                        let result;
+                        if (diffDay > 0) {
+                            result = "D-" + diffDay;
+                        } else if (diffDay == 0) {
+                            result = "D-Day 입니다!";
+                        } else {
+                            result = "D+" + Math.abs(diffDay);
+                        }
+
+                        document.write("<p class='lab-result-label'>목표 날짜: " + year + "년 " + month + "월 " + day + "일</p>");
+                        document.write("<p class='lab-result-big'>" + result + "</p>");
+                    }
+                }
+            </script>
+            <div class="lab-actions"><button class="lab-btn" onclick="location.reload()">다시 계산하기</button></div>
+        </section>
+    </main>
+</body>
+
+</html>
