@@ -7,7 +7,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-body{margin:0;border:5px solid red;height:100vh;overflow:hidden}
+body {
+    margin: 0;
+    border: 5px solid red;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
+}
 #car{position:absolute;left:100px;top:100px;width:80px;height:40px;border-radius:8px;background:violet}
 .car-info{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:90%}
 .car-info h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.4rem);font-weight:400;letter-spacing:-.06em;margin:0 0 12px}
@@ -30,13 +36,35 @@ var x = 100, y = 100;
 var step = 10;
 var borderWidth = 5;
 
-// 2. 페이지 로딩이 끝나면(onload) 실행
+// 2. 자동차 위치를 화면 안으로 제한하는 함수
+function moveCar() {
+    var car = document.getElementById("car");
+
+    // 현재 브라우저 화면 크기 확인
+    var maxX = window.innerWidth - car.offsetWidth - borderWidth;
+    var maxY = window.innerHeight - car.offsetHeight - borderWidth;
+
+    // 화면이 작아져도 자동차가 밖으로 나가지 않도록 제한
+    if (x < borderWidth) x = borderWidth;
+    if (y < borderWidth) y = borderWidth;
+
+    if (x > maxX) x = Math.max(borderWidth, maxX);
+    if (y > maxY) y = Math.max(borderWidth, maxY);
+
+    // 자동차 위치 적용
+    car.style.left = x + "px";
+    car.style.top = y + "px";
+}
+
+// 3. 페이지 로딩이 끝나면 실행
 window.onload = function () {
     var car = document.getElementById("car");
 
-    // 3. 키보드를 누를 때마다(onkeydown) 실행 - window 전체에서 감지
+    // 초기 위치 적용
+    moveCar();
+
+    // 4. 방향키를 누르면 자동차 이동
     window.onkeydown = function (e) {
-        // 37:Left, 38:Up, 39:Right, 40:Down
         switch (e.keyCode) {
             case 37: x -= step; break;
             case 38: y -= step; break;
@@ -44,19 +72,16 @@ window.onload = function () {
             case 40: y += step; break;
             default: return;
         }
-        e.preventDefault();   // 방향키로 화면이 스크롤되는 기본 동작 취소
 
-        // 화면 이탈 방지: 벽 안쪽 범위로 제한
-        var maxX = document.documentElement.clientWidth - car.offsetWidth - borderWidth;
-        var maxY = document.documentElement.clientHeight - car.offsetHeight - borderWidth;
-        if (x < borderWidth) x = borderWidth;
-        if (y < borderWidth) y = borderWidth;
-        if (x > maxX) x = maxX;
-        if (y > maxY) y = maxY;
+        e.preventDefault();
 
-        // 4. 변경된 좌표를 자동차(DOM)에 반영 (단위 px 필수)
-        car.style.left = x + "px";
-        car.style.top = y + "px";
+        // 화면 범위에 맞춰 위치 조정
+        moveCar();
+    };
+
+    // 5. 브라우저 창 크기가 변경되면 자동차 위치 자동 조정
+    window.onresize = function () {
+        moveCar();
     };
 };
 </script>
