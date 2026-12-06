@@ -92,10 +92,21 @@ function checkAddress() {
 
 // 전송 제어 (onsubmit)
 function validate(e) {
+    var addr = document.getElementById("address");
     var total = parseInt(document.getElementById("total").value);
-    if (total == 0) alert("메뉴를 선택해주세요.");
-    else alert("주문 완료! 총액: " + total + "원");
-    e.preventDefault();   // 페이지 이동 막기
+
+    if (total == 0) {
+        alert("메뉴를 선택해주세요.");
+    }
+    else if (addr.value.trim() == "") {
+        alert("배달 주소를 입력해주세요.");
+        addr.focus();
+    }
+    else {
+        alert("주문 완료! 총액: " + total + "원");
+    }
+
+    e.preventDefault();
     return false;
 }
 recalc();
